@@ -1,0 +1,15 @@
+# Eclipse 빌드 결과물
+bin/
+
+# 임시 파일
+*.tmp
+*.bak
+*~
+
+# 운영체제 자동 생성 파일
+Thumbs.db
+.DS_Store
+
+# PDF 분석용 임시 폴더 (최종 제출 전 삭제)
+pdftmp/
+.tmp-pdf/
