@@ -95,4 +95,15 @@ public class InputValidator {
             System.out.println("메모를 입력하세요.");
         }
     }
+    /** 기록 번호(id)를 읽는다. */
+    public int readId() {
+        while (true) {
+            String text = readLine("번호(id): ");
+            try {
+                return Integer.parseInt(text);
+            } catch (NumberFormatException e) {
+                System.out.println("숫자를 입력하세요.");
+            }
+        }
+    }
 }

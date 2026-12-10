@@ -28,4 +28,35 @@ public class ExpenseManager {
     public boolean isEmpty() {
         return expenses.isEmpty();
     }
+    /** id로 한 건을 찾는다. 없으면 null. */
+    public Expense findById(int id) {
+        for (Expense expense : expenses) {
+            if (expense.getId() == id) {
+                return expense;
+            }
+        }
+        return null;
+    }
+
+    /** id에 해당하는 기록을 삭제한다. */
+    public boolean delete(int id) {
+        Expense expense = findById(id);
+        if (expense == null) {
+            return false;
+        }
+        expenses.remove(expense);
+        return true;
+    }
+
+    /** 금액, 카테고리, 메모를 수정한다. */
+    public boolean update(int id, BigDecimal amount, Category category, String note) {
+        Expense expense = findById(id);
+        if (expense == null) {
+            return false;
+        }
+        expense.setAmount(amount);
+        expense.setCategory(category);
+        expense.setNote(note);
+        return true;
+    }
 }
