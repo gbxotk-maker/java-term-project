@@ -1,5 +1,6 @@
 package expense;
 
+import java.util.List;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
@@ -34,10 +35,10 @@ public class ConsoleUI {
                     showCategories();
                     break;
                 case 6:
-                    System.out.println("아직 준비 중입니다.");
+                    statistics();
                     break;
                 case 7:
-                    System.out.println("아직 준비 중입니다.");
+                    sortAndFilter();
                     break;
                 case 0:
                     System.out.println("프로그램을 종료합니다.");
@@ -108,6 +109,41 @@ public class ConsoleUI {
     private void showCategories() {
         for (Category category : Category.values()) {
             System.out.println("- " + category.getLabel());
+        }
+    }
+
+    private void statistics() {
+        int year = input.readInt("연도: ", 2000, 2100);
+        int month = input.readInt("월: ", 1, 12);
+        Statistics.printMonthly(manager.getAll(), year, month);
+    }
+
+    private void sortAndFilter() {
+        System.out.println(" 1. 날짜순 정렬");
+        System.out.println(" 2. 금액순 정렬");
+        System.out.println(" 3. 카테고리별 보기");
+        System.out.println(" 4. 월별 보기");
+        int choice = input.readMenuNumber(1, 4);
+
+        List<Expense> result;
+        if (choice == 1) {
+            result = manager.sortedByDate();
+        } else if (choice == 2) {
+            result = manager.sortedByAmount();
+        } else if (choice == 3) {
+            result = manager.findByCategory(input.readCategory());
+        } else {
+            int year = input.readInt("연도: ", 2000, 2100);
+            int month = input.readInt("월: ", 1, 12);
+            result = manager.findByMonth(year, month);
+        }
+
+        if (result.isEmpty()) {
+            System.out.println("해당하는 기록이 없습니다.");
+            return;
+        }
+        for (Expense expense : result) {
+            System.out.println(expense);
         }
     }
 }

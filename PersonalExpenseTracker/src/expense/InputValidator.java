@@ -96,6 +96,7 @@ public class InputValidator {
         }
     }
     /** 기록 번호(id)를 읽는다. */
+    /** 기록 번호(id)를 읽는다. */
     public int readId() {
         while (true) {
             String text = readLine("번호(id): ");
@@ -104,6 +105,22 @@ public class InputValidator {
             } catch (NumberFormatException e) {
                 System.out.println("숫자를 입력하세요.");
             }
+        }
+    }
+
+    /** 범위가 있는 정수를 읽는다. */
+    public int readInt(String message, int min, int max) {
+        while (true) {
+            String text = readLine(message);
+            try {
+                int number = Integer.parseInt(text);
+                if (number >= min && number <= max) {
+                    return number;
+                }
+            } catch (NumberFormatException e) {
+                // 아래 안내로 처리
+            }
+            System.out.println(min + "~" + max + " 사이의 숫자를 입력하세요.");
         }
     }
 }
